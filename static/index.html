@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <title>Multi-Modal RAG System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@5.3.1/dist/govuk/govuk-frontend.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="govuk-template__body">
+  <header class="govuk-header" role="banner">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <span class="govuk-header__logotype-text">Multi-Modal RAG System</span>
+        </a>
+      </div>
+      <div class="govuk-header__content">
+        <span class="govuk-header__service-name">Ask questions about your files</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-phase-banner">
+        <p class="govuk-phase-banner__content">
+          <strong class="govuk-tag">Local</strong>
+          <span class="govuk-phase-banner__text" id="session-status" aria-live="polite">
+            Starting a fresh session
+          </span>
+        </p>
+      </div>
+
+      <h1 class="govuk-heading-xl">Your documents, searchable with AI</h1>
+      <p class="govuk-body-l">
+        Upload documents and images, then ask a question. Files are embedded and
+        searched with a local vector database before the language model answers.
+      </p>
+
+      <div class="govuk-grid-row">
+        <section class="govuk-grid-column-full" aria-labelledby="upload-heading">
+          <h2 class="govuk-heading-m" id="upload-heading">Upload your files</h2>
+          <p class="govuk-body">Supported: PDF, DOCX, TXT, Markdown, PNG, JPG and WebP. Maximum 20 MB per file.</p>
+          <div class="govuk-form-group">
+            <label class="govuk-label govuk-label--s" for="file-input">Choose files</label>
+            <input class="govuk-file-upload" id="file-input" type="file" multiple
+                   accept=".pdf,.docx,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp">
+          </div>
+          <button class="govuk-button" id="upload-button" type="button">Upload and index</button>
+          <button class="govuk-button govuk-button--secondary" id="reset-button" type="button">
+            Clear this session
+          </button>
+          <p class="govuk-inset-text" id="upload-status" role="status" hidden></p>
+          <div class="govuk-error-summary" id="upload-errors" role="alert" hidden>
+            <h2 class="govuk-error-summary__title">Some files could not be processed</h2>
+            <ul class="govuk-list govuk-list--bullet" id="upload-error-list"></ul>
+          </div>
+
+          <h3 class="govuk-heading-s">Files in this session</h3>
+          <ul class="govuk-list file-list" id="file-list" aria-live="polite"></ul>
+          <p class="govuk-hint" id="empty-files">No files uploaded yet.</p>
+        </section>
+
+      </div>
+
+      <div class="govuk-grid-row">
+        <section class="govuk-grid-column-two-thirds chat-section" aria-labelledby="question-heading">
+          <h2 class="govuk-heading-m" id="question-heading">Ask a question</h2>
+          <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Conversation"></div>
+          <div class="govuk-form-group">
+            <label class="govuk-label govuk-label--s" for="question-input">Your question</label>
+            <textarea class="govuk-textarea" id="question-input" rows="3"
+                      placeholder="For example: What are the main points in these files?"></textarea>
+          </div>
+          <button class="govuk-button" id="ask-button" type="button">Ask question</button>
+          <p class="govuk-hint" id="chat-status" role="status"></p>
+        </section>
+      </div>
+
+      <div class="model-summary" id="model-summary" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="footer-grid">
+        <section aria-labelledby="faq-heading">
+          <h2 class="govuk-heading-m" id="faq-heading">FAQs</h2>
+          <h3 class="govuk-heading-s">Is the system free to use?</h3>
+          <p class="govuk-body-s">Yes. It runs on your computer with Ollama; model downloads may use your internet connection.</p>
+          <h3 class="govuk-heading-s">What can I upload?</h3>
+          <p class="govuk-body-s">PDF, DOCX, TXT, Markdown and common image files (PNG, JPG and WebP).</p>
+          <h3 class="govuk-heading-s">Does it remember my files?</h3>
+          <p class="govuk-body-s">No. The index is held in memory for this session and resets when the server stops.</p>
+        </section>
+
+        <section aria-labelledby="contact-heading">
+          <h2 class="govuk-heading-m" id="contact-heading">Contact</h2>
+          <p class="govuk-body-s">Have a question or issue? Reach out.</p>
+          <p class="govuk-body-s"><strong>Email</strong><br>
+            <a href="mailto:mihirpanchal2811@gmail.com">mihirpanchal2811@gmail.com</a></p>
+          <p class="govuk-body-s"><strong>Issues</strong><br>GitHub</p>
+          <p class="govuk-body-s"><strong>LinkedIn</strong><br>Mihir Panchal</p>
+        </section>
+
+        <section aria-labelledby="privacy-heading">
+          <h2 class="govuk-heading-m" id="privacy-heading">Privacy</h2>
+          <p class="govuk-body-s">Your data handling:</p>
+          <p class="govuk-body-s"><strong>Storage</strong><br>Uploaded content and vectors are held in memory only. They are cleared when removed, reset, or when the server stops.</p>
+          <p class="govuk-body-s"><strong>Processing</strong><br>Ollama runs locally by default. If you configure a remote Ollama host, file content is sent to that host.</p>
+          <p class="govuk-body-s"><strong>Sharing</strong><br>This app does not send files to third-party AI APIs.</p>
+        </section>
+
+        <section aria-labelledby="about-heading">
+          <h2 class="govuk-heading-m" id="about-heading">About</h2>
+          <p class="govuk-body"><strong>Mihir Panchal</strong></p>
+          <p class="govuk-body-s"><strong>AI/ML Developer</strong><br>
+            Builds scalable, data-driven systems using Python and AI techniques.</p>
+          <p class="govuk-body-s">Experience in Generative AI, Deep Learning, and Machine Learning.</p>
+          <p class="govuk-body-s"><strong>Portfolio</strong><br>
+            <a href="https://mihir-panchal.vercel.app">mihir-panchal.vercel.app</a></p>
+        </section>
+      </div>
+      <hr class="govuk-footer__section-break">
+      <p class="govuk-footer__meta">
+        <span class="govuk-footer__meta-item">Multi-Modal RAG System</span>
+        <span class="govuk-footer__meta-item">Answers may be inaccurate. Check the cited sources.</span>
+      </p>
+    </div>
+  </footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

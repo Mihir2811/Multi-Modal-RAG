@@ -1,0 +1,181 @@
+.govuk-template,
+.govuk-template__body,
+.govuk-template__body * {
+  font-family: Arial, sans-serif !important;
+}
+
+.govuk-header {
+  border-bottom: 10px solid #1d70b8;
+}
+
+.govuk-header__container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.govuk-header__logo {
+  float: none;
+  width: auto;
+  flex: none;
+  padding-right: 0;
+}
+
+.govuk-header__logotype-text {
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.govuk-header__content {
+  float: none;
+  width: auto;
+  flex: 1;
+  padding-left: 0;
+}
+
+.govuk-phase-banner {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #b1b4b6;
+}
+
+.govuk-phase-banner__content {
+  margin: 0;
+}
+
+.govuk-tag {
+  margin-right: 8px;
+}
+
+.govuk-grid-column-full {
+  margin-bottom: 35px;
+}
+
+.chat-section {
+  float: none;
+  width: 66.66667%;
+  margin-right: auto;
+  margin-left: auto;
+  margin-bottom: 35px;
+}
+
+.govuk-button--secondary {
+  background-color: #f3f2f1;
+  color: #0b0c0c;
+  box-shadow: 0 2px 0 #929191;
+}
+
+.chat-log {
+  min-height: 220px;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #b1b4b6;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.chat-message {
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message__label {
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.chat-message__answer {
+  white-space: pre-wrap;
+}
+
+.chat-message__sources {
+  padding-left: 10px;
+  border-left: 5px solid #b1b4b6;
+  color: #505a5f;
+}
+
+.file-list li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #b1b4b6;
+  overflow-wrap: anywhere;
+}
+
+.file-list__name {
+  flex: 1;
+}
+
+.file-list__remove {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1d70b8;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.file-list__remove:focus {
+  outline: 3px solid #ffdd00;
+  outline-offset: 0;
+  color: #0b0c0c;
+}
+
+.model-summary {
+  border-top: 1px solid #b1b4b6;
+  padding-top: 15px;
+  color: #505a5f;
+  font-size: 16px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  padding: 30px 0;
+}
+
+.footer-grid .govuk-heading-m {
+  color: #0b0c0c;
+}
+
+.govuk-footer__meta-item {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+@media (max-width: 800px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chat-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .govuk-header__container {
+    display: block;
+  }
+
+  .govuk-header__content {
+    margin-top: 5px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .govuk-button {
+    margin-right: 8px;
+  }
+}
